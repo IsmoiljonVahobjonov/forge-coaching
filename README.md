@@ -1,11 +1,19 @@
 # FORGE — Premium Fitness Coaching Website
 
+**Live:** https://forge-coaching-seven.vercel.app
+
 Portfolio piece #4. A dark, high-energy, conversion-focused single-page site for a
 premium 1-on-1 transformation coaching brand. Concept demo — not a real business.
 
 **Design language:** near-black industrial base (`#0A0A0B`), single lime accent
 (`#D4FF3D`), Clash Display for huge condensed headlines, Satoshi for body copy,
 grain overlay + duotone photography for a unified art direction.
+
+## Sections
+
+Nav → Hero → Trust-stat marquee → Philosophy/About → Programs (pricing cards) →
+Results (before/after gallery) → Process (pinned horizontal scroll) →
+Testimonials → Apply/pricing → Final CTA → Footer.
 
 ## Stack
 
@@ -14,16 +22,21 @@ grain overlay + duotone photography for a unified art direction.
   stat count-ups, pinned horizontal "Process" section
 - [Lenis](https://lenis.darkroom.engineering) — smooth scroll, tuned snappy
 - [Swiper](https://swiperjs.com) — transformation gallery + testimonials
-- Fonts via [Fontshare](https://fontshare.com) (Clash Display, Satoshi)
+- Self-hosted variable fonts (Clash Display, Satoshi — originally via
+  [Fontshare](https://fontshare.com), vendored locally in `assets/fonts/` so
+  the page also renders correctly opened directly as a `file://` URL, not just
+  through a server)
 - Imagery: Unsplash placeholders, duotone-treated in CSS — illustrative concept
   content, not real client data
 
 ## Structure
 
 ```
-index.html        — full page markup (10 sections)
-css/style.css     — design system + all component styles
-js/main.js        — Lenis, GSAP animations, Swiper init, nav, magnetic buttons
+index.html          — full page markup (10 sections)
+css/style.css       — design system + all component styles + @font-face
+js/main.js          — Lenis, GSAP animations, Swiper init, nav, magnetic buttons
+assets/hero.mp4     — hero background video
+assets/fonts/       — self-hosted Clash Display + Satoshi (.woff2)
 .claude/launch.json — local static-server config (npx serve, port 4173)
 ```
 
@@ -46,3 +59,4 @@ npx serve -l 4173 .
 ## Deployment
 
 Static output — drop onto Vercel or Netlify as-is (no build command, output dir `/`).
+Currently deployed on Vercel: https://forge-coaching-seven.vercel.app
